@@ -6,7 +6,7 @@ class DetailScreen extends StatelessWidget {
   final int postId;
   const DetailScreen({super.key, required this.postId});
 
-  static const routeURL = '/detail/:postId';
+  static const routeURL = ':postId';
   static const routeName = 'detail';
 
   @override

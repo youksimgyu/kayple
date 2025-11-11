@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kayple/router.dart';
 import 'package:kayple/shared/shared_preferences_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -7,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final shared = await SharedPreferences.getInstance();
+  GoRouter.optionURLReflectsImperativeAPIs = true;
 
   runApp(ProviderScope(overrides: [sharedPreferencesProvider.overrideWithValue(shared)], child: const MyApp()));
 }

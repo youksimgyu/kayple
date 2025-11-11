@@ -17,16 +17,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         name: ListScreen.routeName,
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const ListScreen(),
-      ),
-      GoRoute(
-        path: DetailScreen.routeURL,
-        name: DetailScreen.routeName,
-        parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) {
-          final String id = state.pathParameters['postId']!;
-          final int postId = int.tryParse(id) ?? 1;
-          return DetailScreen(postId: postId);
-        },
+        routes: [
+          GoRoute(
+            path: DetailScreen.routeURL,
+            name: DetailScreen.routeName,
+            parentNavigatorKey: rootNavigatorKey,
+            builder: (context, state) {
+              final String id = state.pathParameters['postId']!;
+              final int postId = int.tryParse(id) ?? 1;
+              return DetailScreen(postId: postId);
+            },
+          ),
+        ],
       ),
     ],
   );

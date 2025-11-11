@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kayple/features/v1/screens/detail_screen.dart';
 import 'package:kayple/features/v1/view_models/list_view_model.dart';
+
+import '../../v2/screens/detail_screen.dart';
 
 class ListScreen extends StatelessWidget {
   const ListScreen({super.key});
@@ -23,6 +24,10 @@ class ListScreen extends StatelessWidget {
           return ListView.builder(
             itemBuilder: (context, index) {
               return GestureDetector(
+                // onTap: () {
+                //   final String postId = state.value![index].id.toString();
+                //   context.push('${ListScreen.routeURL}/$postId');
+                // },
                 onTap: () => context.pushNamed(
                   DetailScreen.routeName,
                   pathParameters: {'postId': state.value![index].id.toString()},
